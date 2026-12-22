@@ -1,7 +1,7 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),B=document.body.dataset.base||'';
 const qs=new URLSearchParams(location.search);
 // menu
-const bg=$('[data-burger]'),nav=$('#nav');bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',nav.classList.toggle('open')));nav.addEventListener('click',()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
+const bg=$('[data-burger]'),nav=$('#nav');if(bg&&nav){bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',nav.classList.toggle('open')));nav.addEventListener('click',()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded','false')})}
 // "Get my draft site": on the home page, go to the nearest form instead of reloading
 $$('[data-start]').forEach(a=>a.addEventListener('click',e=>{const f=$$('[data-lead]');if(!f.length)return;e.preventDefault();const t=f.reduce((x,y)=>Math.abs(y.getBoundingClientRect().top)<Math.abs(x.getBoundingClientRect().top)?y:x);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});const l=$$('[data-step]:not([hidden]) input',t)[0];l&&l.focus({preventScroll:true})}));
 // lead form
@@ -39,7 +39,7 @@ const pick=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-selected',x===b)),tabs=(se
 // website functions: both screens scroll to the part you pick
 const dv=$('#dmv');if(dv){const bs=$$('[data-fn]'),ps=$$('[data-fp]',dv);tabs('[data-fn]',i=>{dv.setAttribute('aria-label',bs[i].textContent);ps.forEach(x=>x.classList.toggle('on',+x.dataset.fp===i))});}
 {const tv=$('#tsv');if(tv){const f=$$('figure',tv);tabs('[data-ts]',i=>f.forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)$('img',e).loading='eager'}))}}
-{const hd=$('.hdr'),fn=()=>hd.classList.toggle('sc',scrollY>12);addEventListener('scroll',fn,{passive:true});fn()}
+if($('.hdr')){const hd=$('.hdr'),fn=()=>hd.classList.toggle('sc',scrollY>12);addEventListener('scroll',fn,{passive:true});fn()}
 {const z=$('.zg'),k=$('[data-ask]');k&&k.addEventListener('click',()=>{z.classList.remove('go');void z.offsetWidth;z.classList.add('go')})}
 {const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.3});$$('[data-in]').forEach(e=>o.observe(e))}
 $$('.ex').forEach(e=>new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){$$('img',e).forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'1200px'}).observe(e));
