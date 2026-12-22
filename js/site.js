@@ -62,10 +62,30 @@ const p=$('[data-plan]');if(p){const d=p.dataset,S=+d.site,V=+d.voice,U=+d.setup
  }
 
 /* chapters: progress line and rail */
-{const d=$('[data-does]');if(d){const c=$$('[data-c]',d),r=$$('[data-rail] a',d),b=$('[data-dbar]',d);let q=0;const f=()=>{q=0;const h=innerHeight,R=d.getBoundingClientRect();b.style.transform='scaleX('+Math.max(0,Math.min(1,(h*.5-R.top)/(R.height-h*.4)))+')';d.classList.toggle('in',R.top<h*.3&&R.bottom>h*.7);let n=0;c.forEach((e,i)=>{if(e.getBoundingClientRect().top<h*.5)n=i});r.forEach((e,i)=>i===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'))};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}
+
 /* quote form demo */
 $$('[data-qf]').forEach(w=>$$('[data-q]',w).forEach(b=>b.addEventListener('click',()=>{$$('[data-q]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));const n=$('[data-qn]',w);n.textContent=b.dataset.q;const c=$('.qf__b',w);c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')})));
 
 /* first paint skips far sections; lay them out right after, so menu jumps land exactly */
 {const f=()=>document.documentElement.classList.add('rdy');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,120)));['pointerdown','keydown','wheel','touchstart','hashchange'].forEach(e=>addEventListener(e,f,{once:true,capture:true,passive:true}))}
+
+/* reeded glass: slow waves of colour refracted through vertical ribs. One WebGL renderer feeds every panel on screen. */
+{const els=$$('[data-fx]');const boot=()=>{const G=document.createElement('canvas'),g=G.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!g||!els.length)return;
+const F=`precision highp float;uniform vec2 r;uniform float t,n,fade;uniform vec3 a,b,c,d;uniform vec2 dpx;void main(){vec2 u=gl_FragCoord.xy/r;float fx=u.x*n,f=fract(fx),id=floor(fx);float x=(id+.5+(f-.5)*3.2)/n;float as=dpx.x/700.;vec2 p=vec2(x*as,u.y*dpx.y/700.);
+float w1=sin(p.x*2.1+p.y*2.6+t*.42+1.3*sin(p.y*2.1-t*.27));float w2=sin(p.x*2.9-p.y*1.9-t*.33+1.6*sin(p.x*1.3+t*.21));float w3=sin(p.x*1.2+p.y*3.4+t*.25+1.1*sin(p.x*2.4-t*.3));
+vec3 k=mix(a,b,smoothstep(-.7,.8,w1));k=mix(k,c,smoothstep(.05,1.,w2)*.92);k=mix(k,d,smoothstep(.35,1.,w3)*.85);
+k+=(f-.5)*.055;k*=1.-.07*smoothstep(.86,1.,f);k+=.06*(1.-smoothstep(.0,.16,f));
+if(fade>0.){float m=smoothstep(.30,.92,u.x+(u.y-.5)*.18*fade+.05*sin(u.y*5.+t*.4));k=mix(a,k,m);}
+gl_FragColor=vec4(clamp(k,0.,1.),1.);}`;
+const mk=(T,S)=>{const o=g.createShader(T);g.shaderSource(o,S);g.compileShader(o);return o};const P=g.createProgram();g.attachShader(P,mk(g.VERTEX_SHADER,'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));g.attachShader(P,mk(g.FRAGMENT_SHADER,F));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'q');g.vertexAttribPointer(g.getAttribLocation(P,'q'),2,g.FLOAT,false,0,0);
+const L={};['r','t','n','fade','a','b','c','d','dpx'].forEach(k=>L[k]=g.getUniformLocation(P,k));const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+const C={hero:['#fefef7','#c9ee62','#2fa679','#ffc873',1,34],fresh:['#eef8cf','#cdee86','#93d9b4','#ffe39a',0,26],warm:['#fdf3c4','#dff09a','#b9e4b4','#ffcf8a',0,26],cool:['#dcf3dc','#b7e6bf','#86d3bf','#e9f29c',0,26],dark:['#08251d','#0d3b2e','#23835e','#c9ee4f',1,34],full:['#e6f59a','#a5df72','#2f9f78','#ffcb70',0,34]};
+const live=new Set(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const items=els.map((e,i)=>{const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');e.prepend(c);return{e,c,x:c.getContext('2d'),p:C[e.dataset.fx]||C.fresh,o:i*7.3}});
+const draw=(m,t)=>{const w=m.c.clientWidth,h=m.c.clientHeight;if(!w||!h)return;const W=Math.min(1500,Math.round(w*.9)),H=Math.max(40,Math.round(h*.22));if(m.c.width!==W||m.c.height!==H){m.c.width=W;m.c.height=H}if(G.width<W||G.height<H){G.width=Math.max(G.width,W);G.height=Math.max(G.height,H)}g.viewport(0,0,W,H);g.uniform2f(L.r,W,H);g.uniform2f(L.dpx,w,h);g.uniform1f(L.t,t+m.o);g.uniform1f(L.n,Math.max(6,Math.round(w/m.p[5])));g.uniform1f(L.fade,m.p[4]);['a','b','c','d'].forEach((k,i)=>g.uniform3fv(L[k],hx(m.p[i])));g.drawArrays(g.TRIANGLES,0,3);m.x.drawImage(G,0,G.height-H,W,H,0,0,W,H);m.c.classList.add('on')};
+/* the clock stops while the page scrolls, so scrolling stays smooth and the colour carries on from where it was */
+let last=0,run=false,ck=0,sc=-1e3;addEventListener('scroll',()=>{sc=performance.now()},{passive:true});const tick=n=>{if(!live.size||document.hidden){run=false;return}requestAnimationFrame(tick);if(n-sc<140){last=n;return}if(n-last<32)return;ck+=Math.min(n-last,60)/1000;last=n;live.forEach(m=>draw(m,ck))};const go=()=>{if(!run&&!still){run=true;requestAnimationFrame(tick)}};
+const io=new IntersectionObserver(l=>l.forEach(x=>{const m=items.find(i=>i.c===x.target);if(x.isIntersecting){live.add(m);draw(m,ck);go()}else live.delete(m)}),{rootMargin:'80px'});items.forEach(m=>io.observe(m.c));document.addEventListener('visibilitychange',go);if(still)addEventListener('resize',()=>live.forEach(m=>draw(m,4)))};
+const later=()=>setTimeout(boot,80);document.readyState==='complete'?later():addEventListener('load',later)}
 })();
