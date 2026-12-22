@@ -56,7 +56,7 @@ const pl=$('[data-player]');if(pl){const a=$('audio',pl),pb=$('[data-play]',pl),
  const hr=$('[data-hear]');hr&&hr.addEventListener('click',()=>{play();$('#voice').scrollIntoView({behavior:'smooth'})})}
 // plan picker
 const p=$('[data-plan]');if(p){const d=p.dataset,S=+d.site,V=+d.voice,U=+d.setup,R=+d.brand,bx=$('[data-brandbox]',p),rs=$$('input[name=p]',p);const q=qs.get('plan'),m=rs.find(r=>r.value===q);if(m)m.checked=true;if(qs.get('brand')==='1')bx.checked=true;
- const run=()=>{const v=rs.find(r=>r.checked).value,mo=(v!=='voice'?S:0)+(v!=='site'?V:0),su=v==='both'?0:U,fr=v==='site'?'':'from ';$('[data-mo]',p).textContent=fr+usd(mo);$('[data-su]',p).innerHTML=su?usd(su):`<s>${usd(U)}</s> $0`;$('[data-br]',p).hidden=!bx.checked;$('[data-first]',p).textContent=fr+usd(mo+su+(bx.checked?R:0));$('[data-go]',p).href=`${B}/?plan=${v}${bx.checked?'&brand=1':''}#start`};
+ const run=()=>{const v=rs.find(r=>r.checked).value,mo=(v!=='voice'?S:0)+(v!=='site'?V:0),su=v==='both'?0:U,top=n=>v==='site'?'':'–'+usd(n+(+p.dataset.voicemax-V))+'+';$('[data-mo]',p).textContent=usd(mo)+top(mo);$('[data-su]',p).innerHTML=su?usd(su):`<s>${usd(U)}</s> $0`;$('[data-br]',p).hidden=!bx.checked;$('[data-first]',p).textContent=(n=>usd(n)+top(n))(mo+su+(bx.checked?R:0));$('[data-go]',p).href=`${B}/?plan=${v}${bx.checked?'&brand=1':''}#start`};
  [...rs,bx].forEach(x=>x.addEventListener('change',run));run();
  // on the home page keep the choice without a reload
  }
