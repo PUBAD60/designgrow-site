@@ -1,0 +1,52 @@
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),B=document.body.dataset.base||'';
+const qs=new URLSearchParams(location.search);
+// menu
+const bg=$('[data-burger]'),nav=$('#nav');bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',nav.classList.toggle('open')));nav.addEventListener('click',()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
+// "Get my draft site": on the home page, go to the nearest form instead of reloading
+$$('[data-start]').forEach(a=>a.addEventListener('click',e=>{const f=$$('[data-lead]');if(!f.length)return;e.preventDefault();const t=f.reduce((x,y)=>Math.abs(y.getBoundingClientRect().top)<Math.abs(x.getBoundingClientRect().top)?y:x);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});const l=$$('[data-step]:not([hidden]) input',t)[0];l&&l.focus({preventScroll:true})}));
+// lead form
+$$('[data-lead]').forEach(f=>{const st=$$('[data-step]',f),bar=$('[data-bar]',f),cnt=$('[data-count]',f),back=$('[data-back]',f),msg=$('[data-status]',f);let i=0;
+ const show=(n,foc)=>{i=n;st.forEach((s,k)=>s.hidden=k!==n);bar.style.transform=`scaleX(${(n+1)/st.length})`;cnt.textContent=`Step ${n+1} of ${st.length}`;back.hidden=!n;msg.textContent='';if(foc)$('legend',st[n]).focus({preventScroll:true})};
+ const pl=qs.get('plan');if(pl){const r=$(`input[name=plan][value="${CSS.escape(pl)}"]`,f);if(r)r.checked=true}
+ const next=()=>{let n=i+1;if(n===2&&pl&&f.plan.value)n=3;show(n,true)};
+ // click or Enter/Space moves on; arrow keys only move the selection
+ st.slice(0,3).forEach(s=>{$$('.opt',s).forEach(o=>o.addEventListener('click',e=>{if(e.detail&&e.target.tagName==='INPUT')setTimeout(next,170)}));s.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.type==='radio'){e.preventDefault();e.target.checked=true;next()}})});
+ back.addEventListener('click',()=>show(i===3&&pl?1:i-1,true));
+ f.addEventListener('submit',async e=>{e.preventDefault();if(i<3)return;const el=f.elements,bad=[['name',el.name.value.trim(),'Add your name.'],['business',el.business.value.trim(),'Add your business name.'],['email',el.email.value&&el.email.validity.valid,'Add a valid email so we can send the draft.']];
+  $$('[aria-invalid]',f).forEach(x=>x.removeAttribute('aria-invalid'));let b=bad.find(x=>!x[1]);const d=el.phone.value.replace(/\D/g,'');if(!b&&d&&(d.length<8||d.length>15))b=['phone',0,'Check the phone number, or leave it empty.'];
+  if(b){const x=el[b[0]];x.setAttribute('aria-invalid','true');x.focus();msg.textContent=b[2];return}
+  const btn=$('button[type=submit]',f),lab=btn.textContent;btn.disabled=true;btn.textContent='Sending...';msg.textContent='';
+  const names={both:'Website + voice AI',site:'Website',voice:'Voice AI'},add=[names[el.plan.value]||'Plan not picked'];if(qs.get('brand')==='1')add.push('Brand pack');
+  try{const r=await fetch('https://dg-optin.builtforsaas-cora.workers.dev/optin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:el.name.value,business:el.business.value,email:el.email.value,phone:el.phone.value,phone_country:'US',phone_e164:'',trade:el.trade.value,message:'Loses work to: '+(el.pain.value||'not said'),addons:add,website:el.website.value,sms:false,marketing:false,page:location.href})});const j=await r.json();if(!j.ok)throw 0;
+   st.forEach(s=>s.hidden=true);$('.lead__top',f).hidden=$('.lead__bar',f).hidden=$('.lead__foot',f).hidden=true;const dn=$('[data-done]',f);$('[data-who]',dn).textContent=', '+el.name.value.trim().split(/\s+/)[0];dn.hidden=false;dn.focus({preventScroll:true})}
+  catch{msg.textContent="That didn't send. ";const w=document.createElement('a');w.target='_blank';w.rel='noopener';w.textContent='Send it on WhatsApp instead';w.href=(document.querySelector('a[href*="wa.me"]')?.href.split('?')[0]||'https://wa.me/14693937879')+'?text='+encodeURIComponent(`Hi, I'd like a draft site.\nName: ${el.name.value}\nBusiness: ${el.business.value}\nTrade: ${el.trade.value}\nEmail: ${el.email.value}\nPlan: ${add}`);msg.append(w);btn.disabled=false;btn.textContent=lab}})});
+// calculator
+const c=$('[data-calc]');if(c){const r=$$('input',c),o=$$('output',c),run=()=>{const [m,j,h]=r.map(x=>+x.value),l=Math.round(m*4.33*j*h/10/100)*100;r.forEach(x=>x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%'));o[0].textContent=m;o[1].textContent=usd(j);o[2].textContent=h+' in 10';$('[data-loss]',c).textContent=usd(l);
+ const k=l>=297?1:l/297,p=l>=297?297/l:1;$('[data-b1]',c).style.height=Math.max(3,k*100)+'%';$('[data-b2]',c).style.height=`calc((100% - 44px) * ${Math.max(.02,p)})`;const mo=Math.floor(j/297);$('[data-pay]',c).textContent=mo>=1?`One saved job pays for ${mo} month${mo>1?'s':''}.`:`${Math.ceil(297/j)} saved jobs pay for a month.`};r.forEach(x=>x.addEventListener('input',run));run()}
+// demo tabs
+const pick=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-selected',x===b)),tabs=(sel,fn)=>{const bs=$$(sel);bs.forEach((b,i)=>{b.addEventListener('click',()=>{pick(bs,b);fn(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=bs[(i+d+bs.length)%bs.length];n.focus();n.click()}})})};
+const TR=[['ridgelineroofing.com','Ridgeline Roofing','Your roof, fixed right the first time.'],['clearwaterplumbing.com','Clearwater Plumbing','Leak at 2 am? We come out.'],['brightlineelectric.com','Brightline Electric','Safe wiring from licensed electricians.'],['greenacrelawns.com','Green Acre Landscaping','A yard you want to sit in.']];
+tabs('[data-tr]',i=>{$('[data-url]').textContent=TR[i][0];$('[data-mn]').textContent=TR[i][1];$('[data-mh]').textContent=TR[i][2];$$('[data-ph]').forEach((x,k)=>x.classList.toggle('on',k===i))});
+const TH=[null,[['msg__e','Quote form from Chris, 12:20 pm'],['me','Hi Chris, thanks for the gutter request. About how many feet is it?'],['you','Around 120'],['me','Thanks. We can measure up on Friday at 10. Does that suit you?'],['you','Yes please'],['me','You are on the calendar. See you Friday.']],[['msg__e','Instagram message from Lee, 7:15 am'],['you','Do you do metal roofs?'],['me','We do. Is it a new roof or a repair?'],['you','New, for a garage'],['me','Great. Send a photo if you have one, and I can book a free look this week.'],['you','Thursday afternoon?'],['me','Thursday at 2 is yours.']]];
+const th=$('[data-thread]');if(th){TH[0]=$$('p',th).map(p=>[p.className,p.textContent]);tabs('[data-th]',i=>{th.classList.remove('go');th.replaceChildren(...TH[i].map((m,k)=>{const p=document.createElement('p');p.className=m[0];p.textContent=m[1];p.style.setProperty('--i',k);return p}));void th.offsetWidth;th.classList.add('go')})}
+const jb=$('[data-job]');if(jb){const rv=$('[data-rv]');$$('.stars svg',rv).forEach((s,i)=>s.style.setProperty('--i',i));jb.addEventListener('click',()=>{rv.classList.remove('go');void rv.offsetWidth;rv.classList.add('go')})}
+// sample call
+const pl=$('[data-player]');if(pl){const a=$('audio',pl),pb=$('[data-play]',pl),w=$('[data-wave]',pl),br=$$('i',w),ls=$$('[data-lines] li',pl),box=$('[data-lines]',pl),fx=$$('[data-at]',pl),nw=$('[data-now]',pl),dur=+pl.dataset.dur;let raf,cur=null;
+ const paint=()=>{const t=a.currentTime,k=t/dur*br.length;br.forEach((b,i)=>b.classList.toggle('p',i<k));nw.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');w.setAttribute('aria-valuenow',Math.round(t));fx.forEach(f=>f.classList.toggle('in',t>=+f.dataset.at));
+  const n=t>0?ls.filter(l=>t>=+l.dataset.s).pop():null;if(n!==cur){ls.forEach(l=>l.classList.toggle('now',l===n));cur=n;if(n)box.scrollTo({top:n.offsetTop-box.clientHeight/2+n.offsetHeight/2,behavior:'smooth'})}};
+ const loop=()=>{paint();raf=requestAnimationFrame(loop)},seek=t=>{pl.classList.add('has-run');a.currentTime=Math.max(0,Math.min(dur-.05,t));paint()},play=()=>a.play().catch(()=>{});
+ a.addEventListener('play',()=>{pl.classList.add('is-on','has-run');pb.setAttribute('aria-label','Pause the sample call');cancelAnimationFrame(raf);loop()});
+ a.addEventListener('pause',()=>{pl.classList.remove('is-on');pb.setAttribute('aria-label','Play the sample call');cancelAnimationFrame(raf);paint()});
+ a.addEventListener('ended',()=>{pl.classList.remove('has-run');a.currentTime=0});
+ pb.addEventListener('click',()=>a.paused?play():a.pause());
+ const at=e=>{const r=w.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur)};w.addEventListener('pointerdown',e=>{w.setPointerCapture(e.pointerId);at(e)});w.addEventListener('pointermove',e=>{if(e.buttons)at(e)});
+ w.addEventListener('keydown',e=>{const d={ArrowRight:3,ArrowLeft:-3}[e.key];if(d){e.preventDefault();seek(a.currentTime+d)}});
+ ls.forEach(l=>$('button',l).addEventListener('click',()=>{seek(+l.dataset.s);play()}));
+ const hr=$('[data-hear]');hr&&hr.addEventListener('click',()=>{play();$('#voice').scrollIntoView({behavior:'smooth'})})}
+// plan picker
+const p=$('[data-plan]');if(p){const d=p.dataset,S=+d.site,V=+d.voice,U=+d.setup,R=+d.brand,bx=$('[data-brandbox]',p),rs=$$('input[name=p]',p);const q=qs.get('plan'),m=rs.find(r=>r.value===q);if(m)m.checked=true;if(qs.get('brand')==='1')bx.checked=true;
+ const run=()=>{const v=rs.find(r=>r.checked).value,mo=(v!=='voice'?S:0)+(v!=='site'?V:0),su=v==='both'?0:U,fr=v==='site'?'':'from ';$('[data-mo]',p).textContent=fr+usd(mo);$('[data-su]',p).innerHTML=su?usd(su):`<s>${usd(U)}</s> $0`;$('[data-br]',p).hidden=!bx.checked;$('[data-first]',p).textContent=fr+usd(mo+su+(bx.checked?R:0));$('[data-go]',p).href=`${B}/?plan=${v}${bx.checked?'&brand=1':''}#start`};
+ [...rs,bx].forEach(x=>x.addEventListener('change',run));run();
+ // on the home page keep the choice without a reload
+ }
+})();

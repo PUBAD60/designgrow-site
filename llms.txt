@@ -1,0 +1,19 @@
+# Design Grow
+
+> Design Grow builds websites for small businesses. We build the website first and show it on a 15-minute preview call. If the customer likes it, it goes live for $297 a month. No build cost, no contract. Design Grow is a trade name of Wealthi Corporation.
+
+## Pricing
+- Website plan: $297 a month. Includes the website, hosting, changes, booking and contact form, review requests and replies, AI chatbot, local-search blog posts, Google Business Profile clean-up.
+- Brand design: $297 one time (logo, colors, fonts).
+- AI voice chat: $147 to $297 a month depending on usage.
+
+## Pages
+- https://www.designgrow.co/ (home)
+- https://www.designgrow.co/pricing
+- https://www.designgrow.co/process
+- https://www.designgrow.co/contact
+- https://www.designgrow.co/privacy
+- https://www.designgrow.co/terms
+- https://www.designgrow.co/sms-terms
+
+Contact: hello@designgrow.co
