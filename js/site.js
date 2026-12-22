@@ -65,4 +65,7 @@ const p=$('[data-plan]');if(p){const d=p.dataset,S=+d.site,V=+d.voice,U=+d.setup
 {const d=$('[data-does]');if(d){const c=$$('[data-c]',d),r=$$('[data-rail] a',d),b=$('[data-dbar]',d);let q=0;const f=()=>{q=0;const h=innerHeight,R=d.getBoundingClientRect();b.style.transform='scaleX('+Math.max(0,Math.min(1,(h*.5-R.top)/(R.height-h*.4)))+')';d.classList.toggle('in',R.top<h*.3&&R.bottom>h*.7);let n=0;c.forEach((e,i)=>{if(e.getBoundingClientRect().top<h*.5)n=i});r.forEach((e,i)=>i===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'))};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}
 /* quote form demo */
 $$('[data-qf]').forEach(w=>$$('[data-q]',w).forEach(b=>b.addEventListener('click',()=>{$$('[data-q]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));const n=$('[data-qn]',w);n.textContent=b.dataset.q;const c=$('.qf__b',w);c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')})));
+
+/* first paint skips far sections; lay them out right after, so menu jumps land exactly */
+{const f=()=>document.documentElement.classList.add('rdy');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,120)));['pointerdown','keydown','wheel','touchstart','hashchange'].forEach(e=>addEventListener(e,f,{once:true,capture:true,passive:true}))}
 })();
