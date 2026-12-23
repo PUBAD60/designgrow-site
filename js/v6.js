@@ -1,13 +1,4 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// tabs with arrow keys
-const tabs=(bs,fn)=>{const go=(i,f)=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(f)bs[i].focus();fn(i)};bs.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+bs.length)%bs.length,1)}})});return go};
-// the unanswered calls light up when they come into view
-const dots=$('[data-dots]');if(!still){dots.classList.add('wait');new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){dots.classList.remove('wait');o.disconnect()}},{threshold:.6}).observe(dots)}
-// a day on the job: moves on by itself until someone picks a time
-const dp=$('[data-day]'),dv=$$('.dv',dp),dt=$$('[role=tab]',dp),cv=$('canvas',dp);let at=0,own=still,seen=false;
-const day=tabs(dt,i=>{at=i;dv.forEach((v,k)=>{v.hidden=k!==i;v.classList.toggle('on',k===i)});cv.dataset.time=dv[i].dataset.time;cv.setTime&&cv.setTime(dv[i].dataset.time)});
-['pointerdown','keydown','focusin'].forEach(n=>dp.addEventListener(n,()=>own=true));dp.addEventListener('pointerenter',()=>seen=false);dp.addEventListener('pointerleave',()=>seen=vis);let vis=false;
-new IntersectionObserver(e=>{vis=seen=e[0].isIntersecting},{threshold:.5}).observe(dp);setInterval(()=>{if(!own&&seen&&!document.hidden)day((at+1)%dt.length)},6000);
 // hero: hear the call without leaving the hero
 const hv=$('[data-hv]'),au=$('[data-player] audio'),lab=$('[data-hvl]'),cap=$('[data-hvc]'),price=cap.innerHTML,ln=$$('[data-lines] li').map(l=>[+l.dataset.s,$('b',l).textContent,$('span',l).textContent]);
 hv.addEventListener('click',()=>au.paused?au.play().catch(()=>{}):au.pause());let last;
@@ -15,9 +6,21 @@ const paint=()=>{const on=!au.paused&&!au.ended;hv.classList.toggle('on',on);if(
 ['play','pause','ended','timeupdate'].forEach(n=>au.addEventListener(n,paint));
 // plan buttons pick the plan in the form
 $$('[data-plan2]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=$('#lead-1'),r=$(`input[name=plan][value=${a.dataset.plan2}]`,f);r.checked=true;f.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});const i=$('[data-step]:not([hidden]) input',f);i&&i.focus({preventScroll:true})}));
-const ba=$('[data-brandadd]');ba.addEventListener('click',()=>{const on=ba.getAttribute('aria-pressed')!=='true';ba.setAttribute('aria-pressed',on);ba.textContent=on?'Added':'Add it'});
-// missed calls, with the visitor's own numbers
-const cl=$('[data-cl]'),j=$('[data-j]',cl),n=$('[data-n]',cl),P=+cl.dataset.price,run=()=>{const m=j.value*n.value,k=Math.floor(j.value/P);[j,n].forEach(x=>x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%'));$('[data-o1]',cl).textContent=usd(j.value);$('[data-o2]',cl).textContent=n.value;$('[data-m]',cl).textContent=usd(m);$('[data-y]',cl).textContent=usd(m*12);$('[data-pay]',cl).textContent=k>=1?`One saved job pays for ${k} month${k>1?'s':''}.`:`${Math.ceil(P/j.value)} saved jobs pay for a month.`};[j,n].forEach(x=>x.addEventListener('input',run));run();
+const ba=$('[data-brandadd]');ba.addEventListener('click',()=>{ba.setAttribute('aria-pressed',ba.getAttribute('aria-pressed')!=='true');sum()});
+// pick one: the two prices follow
+const pk=$('[data-pk]');const sum=()=>{const x=ba.getAttribute('aria-pressed')==='true'?+ba.dataset.cost:0,r=$('[name=pk]:checked',pk),v=r.value,k=$('[name=vp]:checked',pk),pr={site:usd(+pk.dataset.site),both:usd(+pk.dataset.site+ +k.dataset.v)+k.dataset.x,voice:usd(+k.dataset.v)+k.dataset.x},b=$('[data-pkb]',pk);$('[data-p0]',pk).textContent=usd(+r.dataset.start0.slice(1)+x);$('[data-was]',pk).textContent=usd(+pk.dataset.setup+x);$('[data-p1]',pk).textContent=pr[v];$$('[data-pe]',pk).forEach(e=>e.textContent=pr[e.dataset.pe]);$('[data-pv]',pk).hidden=v==='site';$('[data-pt]',pk).textContent=k.dataset.t+'. Not sure? We’ll pick it with you before you start.';$('[data-was]',pk).hidden=v!=='both';b.dataset.plan2=v;b.textContent=v==='voice'?'Get the voice AI':'Get my draft site'};pk.addEventListener('change',e=>{if(e.target.name==='vp')document.documentElement.dataset.pack=e.target.value;sum()});sum();
+// the packs under the call pick the same pack in the price box
+$$('[data-pack]').forEach(b=>b.tagName==='BUTTON'&&b.addEventListener('click',()=>{const r=$(`[name=vp][value=${b.dataset.pack}]`,pk);r.checked=true;document.documentElement.dataset.pack=r.value;if($('[name=pk]:checked',pk).value==='site')$('[name=pk][value=both]',pk).checked=true;sum();$('[data-pv]',pk).scrollIntoView({behavior:still?'auto':'smooth',block:'center'});r.focus({preventScroll:true})}));
+// what missed calls cost, with the visitor's own numbers
+const ca=$('[data-ca]'),K=Object.fromEntries($$('[data-k]',ca).map(x=>[x.dataset.k,x])),P=+ca.dataset.price,bars=$$('.ch__c',ca),tip=$('[data-tip]',ca),box=$('.ch__b',ca);let yr=0,top=1,pick=12;
+const nice=v=>{const m=10**Math.floor(Math.log10(v*1.12));return m*[1,2,3,4,6,10].find(x=>x*m>=v*1.12)},short=v=>v>=1e6?'$'+v/1e6+'M':v>=1e3?'$'+v/1e3+'k':'$'+v;
+const mark=i=>{pick=i;bars.forEach((b,k)=>b.classList.toggle('on',k+1===i));tip.textContent=usd(yr/12*i);tip.style.setProperty('--h',yr/12*i/top*100+'%');const w=box.clientWidth,h=tip.offsetWidth/2;tip.style.setProperty('--x',Math.min(w-h,Math.max(h,w*(i-.5)/12))+'px')};
+const run=()=>{const w=+K.w.value,c=+K.c.value,v=+K.j.value;yr=w*52*c/100*v;top=nice(yr);Object.values(K).forEach(x=>x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%'));$('[data-o=w]',ca).textContent=w;$('[data-o=c]',ca).textContent=c+'%';$('[data-o=j]',ca).textContent=usd(v);
+$('[data-h=c]',ca).textContent=c===100?'That’s all of them':`That’s ${c%50===0?'1 in 2':c===25?'1 in 4':c===75?'3 in 4':c%20===0?c/20+' in 5':c%10===0?c/10+' in 10':c/5+' in 20'}`;
+ca.classList.toggle('big',yr>=1e6);$('[data-m]',ca).textContent=usd(yr/12);$('[data-y]',ca).textContent=usd(yr);$('[data-t1]',ca).textContent=short(top);$('[data-t2]',ca).textContent=short(top/2);bars.forEach((b,i)=>b.firstChild.style.setProperty('--h',yr/12*(i+1)/top*100+'%'));$('[data-ch]',ca).setAttribute('aria-label',`Bar chart: ${usd(yr/12)} lost after 1 month, adding up to ${usd(yr)} after 12 months`);
+const k=Math.floor(v/P);$('[data-pay]',ca).textContent=k>=1?`One saved job pays for ${k} month${k>1?'s':''}.`:`${Math.ceil(P/v)} saved jobs pay for a month.`;mark(pick)};
+Object.values(K).forEach(x=>x.addEventListener('input',run));$$('[data-step2]',ca).forEach(b=>b.addEventListener('click',()=>{const[k,d]=b.dataset.step2.split(',');d>0?K[k].stepUp():K[k].stepDown();run()}));
+bars.forEach((b,i)=>b.addEventListener('pointerenter',()=>mark(i+1)));box.addEventListener('pointerleave',()=>mark(12));new ResizeObserver(()=>mark(pick)).observe(box);run();
 // liquid glass: a rounded lens. The rim bends the live sky behind it; the middle stays calm so text reads well. Chromium only, others keep plain glass.
 const f=$('.af');if(!(window.chrome&&CSS.supports('backdrop-filter','url(#a)'))||matchMedia('(prefers-reduced-transparency:reduce)').matches)return;
 const N='http://www.w3.org/2000/svg',mk=(n,a,o)=>{const x=document.createElementNS(N,n);for(const k in a)x.setAttribute(k,a[k]);return o.appendChild(x)};
