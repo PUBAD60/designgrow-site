@@ -29,7 +29,7 @@ void main(){vec2 px=vec2(floor(gl_FragCoord.x),floor(R.y-gl_FragCoord.y));float 
   vec3 sk=ramp(1.-(el-4.)/34.,0),a=mix(sk,ramp(k.g,1),cl)+(d-.5)*.3;float m=9.;
   for(int i=0;i<10;i++){vec3 e=(a-P[i])*vec3(.55,.8,.5);float z=dot(e,e);if(z<m){m=z;c=P[i];}}
   if(star>.0&&cl<.25){float h=hs(px);if(h>.9982)c=mix(c,vec3(.86,.92,1.),star*(.55+.45*sin(t*1.1+h*9000.)));}}
- float f=1.;if(fd.y>0.){float x=px.x/R.x;f=smoothstep(fd.x,fd.y,x+(ns(px*.02+t*.03)-.5)*.1);}
+ float f=1.;if(fd.y>0.){float x=px.x/R.x;f=smoothstep(fd.x,fd.y,x+(ns(px*.02+t*.03)-.5)*(fd.y-fd.x)*.45);}
  if(top>0.)f=min(f,smoothstep(0.,top,px.y+(ns(vec2(px.x*.05,t*.05))-.5)*top*.22));
  gl_FragColor=f>d*.98+.01?vec4(c,1.):vec4(0);}`;
 const load=n=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=`${base}/img/${n}.webp`});

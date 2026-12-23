@@ -1,11 +1,8 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // tabs with arrow keys
 const tabs=(bs,fn)=>{const go=(i,f)=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(f)bs[i].focus();fn(i)};bs.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+bs.length)%bs.length,1)}})});return go};
-// example sites
-const tb=$$('[data-s]'),sg=$$('.sg'),st=$('#stage');const site=tabs(tb,i=>{sg.forEach((g,k)=>g.classList.toggle('on',k===i));$$('img',sg[i]).forEach(m=>m.loading='eager');st.style.setProperty('--c',sg[i].dataset.c);st.setAttribute('aria-labelledby','ts-'+i)});
-new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){$$('img',st).forEach(m=>m.loading='eager');o.disconnect()}},{rootMargin:'600px'}).observe(st);
-// the trade picked in the form also opens its example site
-$('#lead-1').addEventListener('change',e=>{if(e.target.name==='trade'){const i=tb.findIndex(b=>b.dataset.trade===e.target.value);if(i>-1)site(i)}});
+// the unanswered calls light up when they come into view
+const dots=$('[data-dots]');if(!still){dots.classList.add('wait');new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){dots.classList.remove('wait');o.disconnect()}},{threshold:.6}).observe(dots)}
 // a day on the job: moves on by itself until someone picks a time
 const dp=$('[data-day]'),dv=$$('.dv',dp),dt=$$('[role=tab]',dp),cv=$('canvas',dp);let at=0,own=still,seen=false;
 const day=tabs(dt,i=>{at=i;dv.forEach((v,k)=>{v.hidden=k!==i;v.classList.toggle('on',k===i)});cv.dataset.time=dv[i].dataset.time;cv.setTime&&cv.setTime(dv[i].dataset.time)});
