@@ -26,7 +26,7 @@ const ty=$('[data-ty]');if(ty){const w=$('span',ty),W=['roofers','plumbers','ele
  const type=async x=>{ty.classList.add('busy');while(w.textContent&&on){w.textContent=w.textContent.slice(0,-1);await wait(28)}for(const ch of x){if(!on)return;w.textContent+=ch;await wait(62)}ty.classList.remove('busy')};
  if(!still)addEventListener('load',async()=>{let k=0;await wait(1800);while(on){k=(k+1)%W.length;await idle();if(!on)break;await type(W[k]);await wait(2300)}});
  const f=$('#lead-1'),stop=()=>{if(!on)return;on=false;setTimeout(()=>{if(!W.includes(w.textContent)&&!f.elements.trade.value)w.textContent='contractors';ty.classList.remove('busy')},80)};f.addEventListener('pointerdown',stop);f.addEventListener('focusin',stop);
- f.addEventListener('change',e=>{if(e.target.name!=='trade')return;on=false;setTimeout(()=>{w.textContent={Roofing:'roofers',Plumbing:'plumbers',Electrical:'electricians',HVAC:'HVAC techs',Landscaping:'landscapers'}[e.target.value]||'contractors';ty.classList.remove('busy')},90)})}
+ f.addEventListener('change',e=>{if(e.target.name!=='trade')return;on=false;setTimeout(()=>{w.textContent={Roofing:'roofers',Plumbing:'plumbers',Electrical:'electricians',HVAC:'HVAC techs',Landscaping:'landscapers',Windows:'window companies','Tree service':'tree services','Pest control':'pest control'}[e.target.value]||'contractors';ty.classList.remove('busy')},90)})}
 // example sites strip
 const ex=$('[data-ex]');if(ex){const b=$('[data-expause]',ex);b.addEventListener('click',()=>{const s=ex.classList.toggle('stop');b.textContent=s?'Play':'Pause';b.setAttribute('aria-pressed',s)})}
 // calculator
