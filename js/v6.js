@@ -33,3 +33,9 @@ for(let b=0;b<h;b++)for(let a=0;a<w;a++){const px=a+.5-w/2,py=b+.5-h/2,qx=Math.a
 const u=Math.min(1,Math.max(D,0)/E),k=1-Math.sqrt(1-(1-u)*(1-u)),o=(b*w+a)*4;d.data[o]=128-127*k*nx*Math.sign(px);d.data[o+1]=128-127*k*ny*Math.sign(py);d.data[o+2]=128;d.data[o+3]=255}
 x.putImageData(d,0,0);im.setAttribute('href',c.toDataURL());im.setAttribute('width',W);im.setAttribute('height',H);f.style.backdropFilter=`url(#lg${n}) saturate(1.5) brightness(1.08)`};
 new ResizeObserver(draw).observe(f)})})();
+
+// preview only: icon style switch (A black and white, C frosted glass)
+{const all=s=>[...document.querySelectorAll(s)];let now='bw';
+const ico=async k=>{now=k;all('[data-ico]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ico===k));try{localStorage.setItem('dg-ico',k)}catch{}
+const L=all('.i3').map(i=>[i,i.src.replace(/\/(bw|fg)-/,'/'+k+'-')]);await Promise.all([...new Set(L.map(x=>x[1]))].map(u=>{const n=new Image();n.src=u;return n.decode().catch(()=>{})}));if(now===k)L.forEach(([i,u])=>{i.src=u})};
+addEventListener('click',e=>{const b=e.target.closest('[data-ico]');if(b)ico(b.dataset.ico)});try{if(localStorage.getItem('dg-ico')==='fg')ico('fg')}catch{}}
