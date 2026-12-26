@@ -38,4 +38,6 @@ new ResizeObserver(draw).observe(f)})})();
 {const all=s=>[...document.querySelectorAll(s)];let now='bw';
 const ico=async k=>{now=k;all('[data-ico]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ico===k));try{localStorage.setItem('dg-ico',k)}catch{}
 const L=all('.i3').map(i=>[i,i.src.replace(/\/(bw|fg)-/,'/'+k+'-')]);await Promise.all([...new Set(L.map(x=>x[1]))].map(u=>{const n=new Image();n.src=u;return n.decode().catch(()=>{})}));if(now===k)L.forEach(([i,u])=>{i.src=u})};
-addEventListener('click',e=>{const b=e.target.closest('[data-ico]');if(b)ico(b.dataset.ico)});try{if(localStorage.getItem('dg-ico')==='fg')ico('fg')}catch{}}
+addEventListener('click',e=>{const b=e.target.closest('[data-ico]');if(b)ico(b.dataset.ico)});try{if(localStorage.getItem('dg-ico')==='fg')ico('fg')}catch{}
+// fetch the other set early so the first switch is instant
+addEventListener('load',()=>setTimeout(()=>new Set(all('.i3').map(i=>i.src.replace(/\/(bw|fg)-/,(m,k)=>k==='bw'?'/fg-':'/bw-'))).forEach(u=>{(window.dgIco=window.dgIco||[]).push(Object.assign(new Image(),{src:u}))}),300))}
