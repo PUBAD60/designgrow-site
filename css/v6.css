@@ -159,7 +159,25 @@ main{background:#dfe5e8}main>section{background-color:#fff;border-radius:44px;ma
 [data-break=b] main{background:#fff}[data-break=b] main>section{border-radius:0;margin-top:0}
 [data-break=b] main>:is(.nu,.as2,.ww,.sp,.wk,.fq){position:relative}
 [data-break=b] main>:is(.nu,.as2,.ww,.sp,.wk,.fq):before{content:"";position:absolute;top:0;left:50%;width:min(1240px,100% - 40px);transform:translateX(-50%);height:1px;background:#d9d6d0}
-[data-break=b] main>.nu:before{width:100%}
 /* review switch in the nav */
 .bk{display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:#f1f1ef;font-size:14px;color:var(--mut)}.bk span{padding:0 6px 0 10px}.bk button{width:34px;height:34px;border:0;border-radius:50%;background:none;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}.bk [aria-pressed=true]{background:#1f1813;color:#fff}
 .bk--m{display:none;margin-top:10px}@media(max-width:700px){.ah__r .bk{display:none}.bk--m{display:flex}.bk--m span{margin-right:auto}.bk--m button{width:42px;height:42px}}
+
+/* round 19 */
+.vx__n{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px 16px 12px 12px;border-radius:18px;background:#ffffff14}.vx__n>div{flex:1;min-width:0}.vx__n p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;line-height:1.3;color:#b9cde0}.vx__n b{font-size:16px;font-weight:600;letter-spacing:-.015em;color:#fff}.vx__n em{font-style:normal;font-variant-numeric:tabular-nums}
+.vx__w{height:30px;gap:3px;margin:7px 0 0}.vx__w i{min-height:4px}.vx__t:not(.vx__t--a) b{color:#ffb48a}
+.s2 .br{border-radius:14px 14px 0 0}.s2 .br img{aspect-ratio:1160/864;object-position:top}
+/* sheets sit inside the page with one even gap all round */
+html:not([data-break=b],[data-break=c]) main{padding:14px 14px 0}html:not([data-break=b],[data-break=c]) main>section{border-radius:36px}html:not([data-break=b],[data-break=c]) main>.en{margin-bottom:14px}html:not([data-break=b],[data-break=c]) .ft{background-clip:padding-box}
+html:not([data-break=b],[data-break=c]) body{background:#dfe5e8}html:not([data-break=b],[data-break=c]) .ft{margin:0 14px 14px;border-radius:36px}html:not([data-break=b],[data-break=c]) main{padding-bottom:0}
+@media(min-width:901px){main>section,.ft{zoom:.92}.ah .aw{width:min(1141px,100% - 87px)}}
+@media(max-width:700px){html:not([data-break=b],[data-break=c]) main{padding:8px 8px 0}html:not([data-break=b],[data-break=c]) main>section{border-radius:24px;margin-top:8px}html:not([data-break=b],[data-break=c]) main>.a1{margin-top:0}html:not([data-break=b],[data-break=c]) main>.en{margin-bottom:8px}html:not([data-break=b],[data-break=c]) .ft{margin:0 8px 8px;border-radius:24px}html:not([data-break=b],[data-break=c]) main>section .aw{width:calc(100% - 28px)}}
+html:not([data-break=b],[data-break=c]) .ft{margin:0 0 14px}
+.sp .s2{margin-right:0}.sp .s2 .br{margin-right:0;border-right:0}
+@media(max-width:700px){html:not([data-break=b],[data-break=c]) .ft{margin:0 0 8px}main>.a1 h1{font-size:min(34px,9vw)}}
+
+/* section break C: white sections, a slim band of fine diagonal lines between them */
+[data-break=c] main{background:repeating-linear-gradient(135deg,#1f181326 0 1px,#0000 1px 9px) #fff}[data-break=c] main>section{border-radius:0;margin-top:30px;box-shadow:0 0 0 1px #1f181321}[data-break=c] main>.a1{margin-top:0}[data-break=c] main>.ft{margin-top:0}
+@media(max-width:700px){[data-break=c] main>section{margin-top:20px}[data-break=c] main>.a1{margin-top:0}}
+/* B: the first line stops where the hero photo starts; on phones the photo is the break */
+[data-break=b] main>.nu:before{background:linear-gradient(90deg,#d9d6d0 44%,#d9d6d000 50%)}@media(max-width:900px){[data-break=b] main>.nu:before{display:none}}

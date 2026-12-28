@@ -12,7 +12,7 @@ const ba=$('[data-brandadd]');ba.addEventListener('click',()=>{ba.setAttribute('
 const bk=$$('[data-bk]');
 const setB=v=>{const y=$$('main>section').find(s=>s.getBoundingClientRect().bottom>90),o=y?y.getBoundingClientRect().top:0;document.documentElement.dataset.break=v;bk.forEach(b=>b.setAttribute('aria-pressed',b.dataset.bk===v));if(y&&scrollY>0)scrollBy({top:y.getBoundingClientRect().top-o,behavior:'instant'});try{localStorage.setItem('dgBreak',v)}catch(e){}};
 let b0=new URLSearchParams(location.search).get('break');try{b0=b0||localStorage.getItem('dgBreak')}catch(e){}
-if(b0==='b')setB('b');bk.forEach(b=>b.addEventListener('click',()=>setB(b.dataset.bk)));
+if(b0==='b'||b0==='c')setB(b0);bk.forEach(b=>b.addEventListener('click',()=>setB(b.dataset.bk)));
 // Cara's card: play button and real voice graph, same sample call
 const vx=$('[data-vx]'),vb=$$('[data-vxw] i'),vt=$('[data-vxt]'),mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),D0=vt.textContent;vx.addEventListener('click',()=>au.paused?au.play().catch(()=>{}):au.pause());
 const vp=()=>{const on=!au.paused&&!au.ended,t=au.ended?0:au.currentTime,k=t/(+$('[data-player]').dataset.dur)*vb.length;vx.classList.toggle('on',on);vx.closest('.vx').classList.toggle('on',on||t>0);vx.setAttribute('aria-label',on?'Pause the sample call':'Play the sample call');vt.textContent=t>0?mmss(t):D0;vb.forEach((b,i)=>{b.classList.toggle('p',i<k);b.classList.toggle('n',on&&Math.abs(i-k)<1.5)});if(on)requestAnimationFrame(vp)};['play','pause','ended','seeked'].forEach(e=>au.addEventListener(e,vp));
