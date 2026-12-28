@@ -195,10 +195,8 @@ main>.a1+.nu:before{background:linear-gradient(90deg,#d9d6d0 44%,#d9d6d000 50%)}
 .gt.gl2{padding:32px 0 0 30px}.gl2 .gt__t{padding-bottom:32px}.vx{margin:-32px 0 0}.vx__b{position:relative;z-index:1}
 @media(max-width:900px){.gt.gl2{padding:24px 24px 0}.gl2 .gt__t{padding-bottom:0}.vx{margin:0 -24px}}
 @media(min-width:901px) and (max-width:1180px){.a1 .ag .ao:last-child{grid-column:auto}.a1{min-height:max(720px,min(880px,100svh - 65px))}}
-/* section 7, card 2: what goes on the site, then the site */
-.s2__l{display:grid;gap:9px;margin-bottom:18px}.s2__l li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}.s2__l i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lm);flex:none}.s2__l .ic{width:13px;height:13px;stroke-width:3}
 .s4 .mb__u{border-bottom:1px solid #1f18130f}
-.s2__l{justify-self:start}
+
 
 /* inner pages */
 main>:is(.nu,.as2,.ww,.sp,.wk,.fq,.ip):first-child:before{display:none}
@@ -213,3 +211,12 @@ main>.ip{position:relative;padding:88px 0}main>.ip:not(.ip--n):before{content:""
 @media(max-width:900px){main>.ip{padding:64px 0}main>.ip--h{padding:52px 0 36px}.ip__l,.ip__w{grid-template-columns:1fr 1fr}.ip__a,.cn{grid-template-columns:minmax(0,1fr);gap:32px}.lg .wrap{width:calc(100% - 32px)}.ip__a h2,.lg h1{font-size:34px}}
 @media(max-width:700px){.ip__l,.ip__w,.fg{grid-template-columns:minmax(0,1fr)}.ip__l{gap:10px;margin-top:28px}.ip__l li{display:grid;grid-template-columns:42px 1fr;column-gap:14px;padding:18px}.ip__l i{grid-row:1/3}.ip__l h3{margin:0 0 2px;font-size:18px}}
 .lg mark{background:none;color:inherit;font-weight:600}
+/* section 7, card 2: the PC site fills the window and runs off the right edge */
+.sp .s2{flex:1;align-self:stretch;display:flex;margin:0 -24px 0 0}.sp .s2 .br{flex:1;display:flex;flex-direction:column;height:auto;border-radius:14px 0 0 0}.sp .s2 .br__b{flex:none}.sp .s2 .br img{flex:1;min-height:290px;height:0;aspect-ratio:auto;object-fit:cover;object-position:0 0}
+@media(max-width:700px){.sp .s2 .br img{min-height:270px}}
+/* section 5: a soft night shade behind the text, the photo stays */
+.vc__l{position:relative}.vc.rd .vc__l:before{content:"";position:absolute;z-index:-1;inset:-90px -110px -70px -50vw;pointer-events:none;background:#0a1a36d9;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 72%,transparent),linear-gradient(transparent,#000 90px calc(100% - 80px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 72%,transparent) intersect,linear-gradient(transparent,#000 90px calc(100% - 80px),transparent)}
+.vc.rd .vc__l>p:not(.vn__c){font-size:20px;line-height:1.5;color:#fff}.vc.rd .vc__m,.vc.rd .vn__c{color:#e6eef6}
+.tgl{position:absolute;z-index:5;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:#fff;box-shadow:0 0 20px #0006}.tgl button{height:40px;padding:0 18px;border:0;border-radius:99px;background:none;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}.tgl [aria-pressed=true]{background:var(--ink);color:#fff}.tgl button:focus-visible{outline:2px solid #0b5cc2;outline-offset:2px}
+@media(max-width:900px){.vc.rd .vc__l:before{inset:-60px -32px -36px;-webkit-mask:linear-gradient(transparent,#000 60px calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 60px calc(100% - 40px),transparent)}.vc.rd .vc__l>p:not(.vn__c){font-size:18px}}
+@media(min-width:901px) and (max-width:1180px){.vc.rd .vc__l:before{right:30%}}

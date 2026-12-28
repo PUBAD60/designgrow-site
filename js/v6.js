@@ -1,9 +1,11 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // hero: hear the call without leaving the hero
 const hv=$('[data-hv]'),au=$('[data-player] audio');if(hv&&au){const lab=$('[data-hvl]'),cap=$('[data-hvc]'),price=cap.innerHTML,ln=$$('[data-lines] li').map(l=>[+l.dataset.s,$('b',l).textContent,$('span',l).textContent]);
-hv.addEventListener('click',()=>au.paused?au.play().catch(()=>{}):au.pause());let last;
+hv.addEventListener('click',()=>{if(!au.paused){au.pause();return}au.play().catch(()=>{});$('#voice').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});let last;
 const paint=()=>{const on=!au.paused&&!au.ended;hv.classList.toggle('on',on);if(!on){lab.textContent=au.currentTime>0&&!au.ended?'Keep listening':'Hear the voice AI';cap.innerHTML=price;last=null;return}lab.textContent='Pause '+Math.floor(au.currentTime/60)+':'+String(Math.floor(au.currentTime%60)).padStart(2,'0');const l=ln.filter(x=>x[0]<=au.currentTime).pop();if(l&&l!==last){last=l;cap.replaceChildren(Object.assign(document.createElement('b'),{textContent:l[1]+': '}),l[2])}};
 ['play','pause','ended','timeupdate'].forEach(n=>au.addEventListener(n,paint));}
+// review switch, section 5: text on the photo, or on a soft shade
+$$('[data-rd]').forEach(b=>b.addEventListener('click',()=>{$('#voice').classList.toggle('rd',b.dataset.rd==='1');$$('[data-rd]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 // plan buttons pick the plan in the form
 $$('[data-plan2]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=$('#lead-2'),r=$(`input[name=plan][value=${a.dataset.plan2}]`,f);r.checked=true;f.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});const i=$('[data-step]:not([hidden]) input',f);i&&i.focus({preventScroll:true})}));
 // pick one: the two prices follow
