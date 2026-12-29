@@ -243,3 +243,5 @@ main>.ip{position:relative;padding:88px 0}main>.ip:not(.ip--n):before{content:""
 @media(max-width:1180px){.ph .aw{grid-template-columns:minmax(0,1fr) 340px;gap:24px}}@media(max-width:900px){.ph .aw{grid-template-columns:minmax(0,1fr);gap:12px}.ph__r{padding:20px 20px 8px}}
 .cn__s .bc a.ab{display:flex;justify-content:center;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;min-height:48px}
 [data-lead] .ad h2{font-size:30px;line-height:1.15;letter-spacing:-.03em}
+/* website card on phones: both screens large enough to read, same corners */
+@media(max-width:700px){.gv--s{grid-template-columns:minmax(0,1fr) 43%;gap:10px;align-items:end;margin:22px 0 -24px}.gt .gv--s .br,.gt .gv--s .mb{border-radius:14px 14px 0 0}.gv--s .br__b{height:26px;gap:5px;padding:0 11px}.gv--s .br__b i{width:7px;height:7px}.gv--s .br img{display:block;height:196px;object-fit:cover;object-position:0 0}.gv--s .mb img{display:block;height:auto;aspect-ratio:136/262;max-height:290px;object-fit:cover;object-position:0 0}}
