@@ -57,7 +57,7 @@
       const r = await fetch('https://dg-optin.builtforsaas-cora.workers.dev/optin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.name.value, email: f.email.value, business: f.business.value, phone: tel.value, phone_country: sel.value, phone_e164: tel.value.trim() ? e164() : '', trade: f.trade.value, message: f.message.value, addons: f.addons ? f.addons.value : '', website: f.website.value, sms: f.sms.checked, consent_text: ct, marketing: f.marketing.checked, marketing_consent_text: mct, page: location.href }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'failed');
-      f.reset(); syncView(); st.textContent = 'Thanks. We will reply within one business day.';
+      f.reset(); syncView(); st.textContent = 'Thanks. We will reply within one business day. '; const c = document.createElement('a'); c.href = 'https://cal.com/sam-bfs/website-preview'; c.target = '_blank'; c.rel = 'noopener'; c.textContent = 'Or book a 15-minute call now'; st.append(c);
     } catch (err2) { st.textContent = 'Something went wrong. Please email hello@designgrow.co.'; }
     btn.disabled = false;
   });
